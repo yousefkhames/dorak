@@ -262,3 +262,5 @@
   S = load(); weekIso = curWeek(); render();
   window.__dorak = { get state() { return S; } };
 })();
+
+;if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});

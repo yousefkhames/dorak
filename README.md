@@ -27,6 +27,7 @@ No sign-up, no server, no tracking. Open it, add your housemates and chores, sha
 - **WhatsApp share, copy, print.** The week as clean text.
 - **Export and import** your whole house as JSON. Backup, or move to another phone.
 - **Arabic and English.** Full RTL layout, Arabic digits in Arabic mode. Light and dark themes. Mobile first, works on a laptop too.
+- Installable as a home-screen app and opens offline after the first visit (the web fonts need a connection; a system font is used offline).
 
 ## Tech
 
