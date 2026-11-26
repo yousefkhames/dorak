@@ -3,6 +3,15 @@
 <p align="center"><b>Fair rotation of household chores between housemates.</b><br>توزيع عادل لمهام البيت بين السكان.</p>
 <p align="center"><a href="https://yousefkhames.github.io/dorak/"><b>Open the live demo →</b></a></p>
 
+## Screenshots
+
+Captured from the live site (https://yousefkhames.github.io/dorak/).
+
+<p>
+  <img src="docs/screenshots/live-desktop.png" alt="dorak desktop view" width="640">
+  <img src="docs/screenshots/live-mobile.png" alt="dorak mobile view" width="200">
+</p>
+
 ## The pitch
 
 Every shared flat has the same fight: who did the dishes last, who always gets the bathroom. Dorak gives every chore an effort score and splits the work so that the total load stays even over time. The heaviest chore always goes to whoever has carried the least. Someone travelling this week? Mark them away and the rest is rebalanced. When they are back, they pick up the slack first.
