@@ -1,0 +1,15 @@
+{
+  "name": "dorak",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "./run-tests.sh"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "puppeteer-core": "^25.19.0"
+  }
+}
