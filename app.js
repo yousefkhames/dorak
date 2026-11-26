@@ -11,7 +11,7 @@
       export: 'تصدير', import: 'استيراد', reset: 'مسح كل شيء', confirmReset: 'هتمسح كل البيانات من المتصفح ده. متأكد؟', badFile: 'الملف مش صالح', imported: 'تم الاستيراد',
       pause: 'إيقاف', resume: 'تشغيل', needTwo: 'أضف ساكنين ومهمة على الأقل', lastHome: 'لازم يفضل حد في البيت', printq: 'اطبع', mates: 'السكان', allChores: 'كل المهام',
       explain: 'كل مهمة ليها نقاط جهد. الأحمال بتتجمع عبر الأسابيع، والأثقل مهمة بتروح لأقل واحد حمل.', limits: 'البيانات محفوظة في متصفحك فقط ومفيش حساب أو مزامنة.', away2: 'غايب الأسبوع ده', free: 'مفيش مهام', swapped: 'تم التبديل',
-      regenDone: 'اتعمل توزيع جديد', cantRegen: 'في مهام اتعملت بالفعل', titleShare: 'دورك الأسبوع', deleteQ: 'تحذف؟', noMates: 'لسه مفيش سكان', noChores: 'لسه مفيش مهام', members: 'ساكن' },
+      regenDone: 'اتعمل توزيع جديد', cantRegen: 'في مهام اتعملت بالفعل', titleShare: 'دورك الأسبوع', deleteQ: 'تحذف؟', demoReplaceQ: 'ده هيستبدل بيتك الحالي بشقة تجريبية. تكمل؟', noMates: 'لسه مفيش سكان', noChores: 'لسه مفيش مهام', members: 'ساكن' },
     en: { app: 'Dorak', tag: 'Fair chore rotation for housemates', week: 'Week', fair: 'Fairness', chores: 'Chores', house: 'House', today: 'Today', prev: 'Prev', next: 'Next',
       load: 'Week load', pts: 'pts', done: 'done', of: 'of', away: 'Away', back: 'Back', swap: 'Swap', swapTo: 'Swap to', regen: 'Reshuffle', share: 'Share WhatsApp', copy: 'Copy',
       copied: 'Copied', nothing: 'No chores due this week', emptyT: 'Set up your house', emptyP: 'Add housemates and chores and Dorak splits them fairly, or try a ready-made flat.', example: 'Load a demo flat',
@@ -21,7 +21,7 @@
       export: 'Export', import: 'Import', reset: 'Erase everything', confirmReset: 'This erases all data in this browser. Sure?', badFile: 'That file is not valid', imported: 'Imported',
       pause: 'Pause', resume: 'Resume', needTwo: 'Add at least two housemates and one chore', lastHome: 'Someone has to stay home', printq: 'Print', mates: 'Housemates', allChores: 'All chores',
       explain: 'Every chore has effort points. Loads add up across weeks and the heaviest chore goes to whoever carries the least.', limits: 'Data lives in this browser only. No account, no sync.', away2: 'Away this week', free: 'Nothing assigned', swapped: 'Swapped',
-      regenDone: 'Reshuffled', cantRegen: 'Some chores are already done', titleShare: 'Dorak, week of', deleteQ: 'Delete?', noMates: 'No housemates yet', noChores: 'No chores yet', members: 'members' }
+      regenDone: 'Reshuffled', cantRegen: 'Some chores are already done', titleShare: 'Dorak, week of', deleteQ: 'Delete?', demoReplaceQ: 'This replaces your current house with a demo flat. Continue?', noMates: 'No housemates yet', noChores: 'No chores yet', members: 'members' }
   };
   var EMOJI = ['🍽️', '🧹', '🚽', '🗑️', '🧺', '🛒', '🍳', '🪴', '🧽', '🛏️', '🚿', '🐈'];
   var FREQS = ['daily', 'weekly', 'biweekly', 'monthly'];
@@ -228,6 +228,7 @@
     r.readAsText(f);
   }
   function loadDemo() {
+    if ((S.housemates && S.housemates.length || S.chores && S.chores.length) && !confirm(t('demoReplaceQ'))) return;
     var ar = S.lang === 'ar', keep = { lang: S.lang, theme: S.theme, weekStart: S.weekStart };
     S = L.newState(keep.lang); S.theme = keep.theme; S.weekStart = keep.weekStart;
     (ar ? ['يوسف', 'أحمد', 'مريم', 'سلمى'] : ['Yousef', 'Ahmed', 'Mariam', 'Salma']).forEach(function (n) { L.addHousemate(S, n); });
